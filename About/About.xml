@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Surrogate Mechanoid - QEE Vat Maintenance</name>
+  <name>Mech QEE Vat Maintenance (Surrogate + Paramedics)</name>
   <author>heinrikdev</author>
   <packageId>heinrikdev.surrogatemaintenance</packageId>
   <supportedVersions>
@@ -23,6 +23,7 @@
     <li>sov.det.surrogatemech</li>
     <li>Mlie.QuestionableEthicsEnhanced</li>
     <li>Ludeon.RimWorld.Biotech</li>
+    <li>Sobb.AdvancedMechanoids</li>
   </loadAfter>
   <description>Patch de compatibilidade: permite que o Surrogate Mechanoid faça a MANUTENCAO das cubas do Questionable Ethics Enhanced (cuba de orgaos e cuba de clones).
 

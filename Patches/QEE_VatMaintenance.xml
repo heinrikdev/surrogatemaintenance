@@ -45,4 +45,66 @@
     </value>
   </Operation>
 
+  <!-- ===================== PARAMEDIC (Biotech vanilla) ===================== -->
+  <Operation MayRequire="sov.det.surrogatemech,Mlie.QuestionableEthicsEnhanced,Ludeon.RimWorld.Biotech" Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef/thinkRoot/subNodes/li/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalWorkMode"]/subNodes/li[@Class="JobGiver_Work" and ./emergency="true"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="ThinkNode_ConditionalPawnKind">
+        <pawnKind>Mech_Paramedic</pawnKind>
+        <subNodes>
+          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+            <workGiverDef>QE_OrganVat_Maintain</workGiverDef>
+          </li>
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation MayRequire="sov.det.surrogatemech,Mlie.QuestionableEthicsEnhanced,Ludeon.RimWorld.Biotech" Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef/thinkRoot/subNodes/li/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalWorkMode"]/subNodes/li[@Class="JobGiver_Work" and ./emergency="true"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="ThinkNode_ConditionalPawnKind">
+        <pawnKind>Mech_Paramedic</pawnKind>
+        <subNodes>
+          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+            <workGiverDef>QE_PawnGrower_Maintain</workGiverDef>
+          </li>
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ============= ADVANCED PARAMEDIC (Advanced Mechanoids) ============= -->
+  <Operation MayRequire="sov.det.surrogatemech,Mlie.QuestionableEthicsEnhanced,Sobb.AdvancedMechanoids" Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef/thinkRoot/subNodes/li/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalWorkMode"]/subNodes/li[@Class="JobGiver_Work" and ./emergency="true"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="ThinkNode_ConditionalPawnKind">
+        <pawnKind>Mech_AdvancedParamedic</pawnKind>
+        <subNodes>
+          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+            <workGiverDef>QE_OrganVat_Maintain</workGiverDef>
+          </li>
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation MayRequire="sov.det.surrogatemech,Mlie.QuestionableEthicsEnhanced,Sobb.AdvancedMechanoids" Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef/thinkRoot/subNodes/li/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalWorkMode"]/subNodes/li[@Class="JobGiver_Work" and ./emergency="true"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="ThinkNode_ConditionalPawnKind">
+        <pawnKind>Mech_AdvancedParamedic</pawnKind>
+        <subNodes>
+          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+            <workGiverDef>QE_PawnGrower_Maintain</workGiverDef>
+          </li>
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+
 </Patch>

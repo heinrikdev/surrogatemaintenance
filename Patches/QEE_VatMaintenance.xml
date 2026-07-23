@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!--
+  Adiciona os work givers de manutencao do Questionable Ethics Enhanced ao think
+  tree do Mech_Surrogate, imitando exatamente como o Surrogate Mechanoid adiciona
+  BringBabyToSafety / PlayWithBaby / etc.
+
+  QE_OrganVat_Maintain  -> cuba de orgaos   (QEthics.WorkGiver_GrowerMaintenance)
+  QE_PawnGrower_Maintain -> cuba de clones  (QEthics.WorkGiver_MaintainGrower)
+
+  Ambos os WorkGivers do QEE nao filtram tipo de pawn (verificado no IL), entao
+  o mech consegue pegar e executar o job normalmente. As Operations sao gated com
+  MayRequire: so aplicam se os dois mods estiverem ativos.
+-->
+
+<Patch>
+
+  <Operation MayRequire="sov.det.surrogatemech,Mlie.QuestionableEthicsEnhanced" Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef/thinkRoot/subNodes/li/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalWorkMode"]/subNodes/li[@Class="JobGiver_Work" and ./emergency="true"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="ThinkNode_ConditionalPawnKind">
+        <pawnKind>Mech_Surrogate</pawnKind>
+        <subNodes>
+          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+            <workGiverDef>QE_OrganVat_Maintain</workGiverDef>
+          </li>
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation MayRequire="sov.det.surrogatemech,Mlie.QuestionableEthicsEnhanced" Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef/thinkRoot/subNodes/li/subNodes/li/subNodes/li[@Class="ThinkNode_ConditionalWorkMode"]/subNodes/li[@Class="JobGiver_Work" and ./emergency="true"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="ThinkNode_ConditionalPawnKind">
+        <pawnKind>Mech_Surrogate</pawnKind>
+        <subNodes>
+          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+            <workGiverDef>QE_PawnGrower_Maintain</workGiverDef>
+          </li>
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

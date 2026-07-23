@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Surrogate Mechanoid - QEE Vat Maintenance</name>
+  <author>heinrikdev</author>
+  <packageId>heinrikdev.surrogatemaintenance</packageId>
+  <supportedVersions>
+    <li>1.5</li>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>sov.det.surrogatemech</packageId>
+      <displayName>Surrogate Mechanoid</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3246748490</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Mlie.QuestionableEthicsEnhanced</packageId>
+      <displayName>Questionable Ethics Enhanced (Continued)</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2850854272</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>sov.det.surrogatemech</li>
+    <li>Mlie.QuestionableEthicsEnhanced</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+  </loadAfter>
+  <description>Patch de compatibilidade: permite que o Surrogate Mechanoid faça a MANUTENCAO das cubas do Questionable Ethics Enhanced (cuba de orgaos e cuba de clones).
+
+Sem este patch, o surrogate nao mantem as cubas, porque "Maintain Vat" e um tipo de trabalho custom que o sistema de trabalho de mechs do Biotech nao cobre. O patch adiciona os work givers de manutencao do QEE ao think tree do Mech_Surrogate (do mesmo jeito que o proprio Surrogate Mechanoid ja adiciona cuidar de bebe e apagar fogo).
+
+Requer: Surrogate Mechanoid + Questionable Ethics Enhanced (Continued) + Biotech.
+Nao inclui nenhum arquivo desses mods - apenas os referencia em runtime.
+
+Creditos: Surrogate Mechanoid por Detvisor e Sovereign; Questionable Ethics Enhanced por KongMD, continuado por Mlie.</description>
+</ModMetaData>

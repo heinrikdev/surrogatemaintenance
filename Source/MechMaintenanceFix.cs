@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using QEthics;
 using RimWorld;
@@ -7,6 +8,62 @@ using Verse.AI;
 
 namespace SurrogateMaintenance
 {
+    // JobGiver proprio (nao depende da caixa-preta do Surrogate Mechanoid). Roda um
+    // WorkGiverDef de manutencao do QEE para o mech. Loga no dev mode se e alcancado.
+    public class JobGiver_MaintainVatMech : ThinkNode_JobGiver
+    {
+        public WorkGiverDef workGiverDef;
+
+        public override ThinkNode DeepCopy(bool resolve = true)
+        {
+            JobGiver_MaintainVatMech copy = (JobGiver_MaintainVatMech)base.DeepCopy(resolve);
+            copy.workGiverDef = workGiverDef;
+            return copy;
+        }
+
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            if (workGiverDef == null || pawn == null || pawn.Map == null)
+            {
+                return null;
+            }
+            WorkGiver_Scanner scanner = workGiverDef.Worker as WorkGiver_Scanner;
+            if (scanner == null)
+            {
+                return null;
+            }
+
+            // prova que o no foi alcançado (mesmo apos reload)
+            if (Prefs.DevMode && pawn.IsHashIntervalTick(120))
+            {
+                Log.Message("[SM] " + (pawn.kindDef != null ? pawn.kindDef.defName : "?") + " avaliando " + workGiverDef.defName);
+            }
+
+            ThingRequest req = scanner.PotentialWorkThingRequest;
+            IEnumerable<Thing> candidates = req.IsUndefined
+                ? scanner.PotentialWorkThingsGlobal(pawn)
+                : pawn.Map.listerThings.ThingsMatching(req);
+            if (candidates == null)
+            {
+                return null;
+            }
+
+            foreach (Thing t in candidates)
+            {
+                if (t == null || t.IsForbidden(pawn)) continue;
+                if (!scanner.HasJobOnThing(pawn, t, false)) continue;
+                if (!pawn.CanReserve(t)) continue;
+                Job job = scanner.JobOnThing(pawn, t, false);
+                if (job != null)
+                {
+                    if (Prefs.DevMode) Log.Message("[SM] " + pawn.LabelShort + " PEGOU manutencao em " + t.ThingID + " via " + workGiverDef.defName);
+                    return job;
+                }
+            }
+            return null;
+        }
+    }
+
     // DIAGNOSTICO (dev mode): quando um MECH e rejeitado de uma cuba por um bloqueio
     // real (nao consegue reservar/alcancar, ou proibido), loga o motivo. Assim vemos
     // exatamente por que o mech "vai em umas cubas e em outras nao".

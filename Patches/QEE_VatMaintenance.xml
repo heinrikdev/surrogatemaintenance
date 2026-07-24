@@ -22,7 +22,7 @@
       <li Class="ThinkNode_ConditionalPawnKind">
         <pawnKind>Mech_Surrogate</pawnKind>
         <subNodes>
-          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+          <li Class="SurrogateMaintenance.JobGiver_MaintainVatMech">
             <workGiverDef>QE_OrganVat_Maintain</workGiverDef>
           </li>
         </subNodes>
@@ -37,7 +37,7 @@
       <li Class="ThinkNode_ConditionalPawnKind">
         <pawnKind>Mech_Surrogate</pawnKind>
         <subNodes>
-          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+          <li Class="SurrogateMaintenance.JobGiver_MaintainVatMech">
             <workGiverDef>QE_PawnGrower_Maintain</workGiverDef>
           </li>
         </subNodes>
@@ -53,7 +53,7 @@
       <li Class="ThinkNode_ConditionalPawnKind">
         <pawnKind>Mech_Paramedic</pawnKind>
         <subNodes>
-          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+          <li Class="SurrogateMaintenance.JobGiver_MaintainVatMech">
             <workGiverDef>QE_OrganVat_Maintain</workGiverDef>
           </li>
         </subNodes>
@@ -68,7 +68,7 @@
       <li Class="ThinkNode_ConditionalPawnKind">
         <pawnKind>Mech_Paramedic</pawnKind>
         <subNodes>
-          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+          <li Class="SurrogateMaintenance.JobGiver_MaintainVatMech">
             <workGiverDef>QE_PawnGrower_Maintain</workGiverDef>
           </li>
         </subNodes>
@@ -84,7 +84,7 @@
       <li Class="ThinkNode_ConditionalPawnKind">
         <pawnKind>Mech_AdvancedParamedic</pawnKind>
         <subNodes>
-          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+          <li Class="SurrogateMaintenance.JobGiver_MaintainVatMech">
             <workGiverDef>QE_OrganVat_Maintain</workGiverDef>
           </li>
         </subNodes>
@@ -99,7 +99,7 @@
       <li Class="ThinkNode_ConditionalPawnKind">
         <pawnKind>Mech_AdvancedParamedic</pawnKind>
         <subNodes>
-          <li Class="SpecificWorkJobGiver.JobGiver_SpecificWork">
+          <li Class="SurrogateMaintenance.JobGiver_MaintainVatMech">
             <workGiverDef>QE_PawnGrower_Maintain</workGiverDef>
           </li>
         </subNodes>

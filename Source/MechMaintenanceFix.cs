@@ -41,7 +41,7 @@ namespace SurrogateMaintenance
             List<Map> maps = Find.Maps;
             for (int m = 0; m < maps.Count; m++)
             {
-                List<Pawn> pawns = maps[m].mapPawns.AllPawnsSpawned;
+                IReadOnlyList<Pawn> pawns = maps[m].mapPawns.AllPawnsSpawned;
                 for (int i = 0; i < pawns.Count; i++)
                 {
                     Pawn p = pawns[i];

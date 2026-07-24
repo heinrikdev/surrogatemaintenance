@@ -14,20 +14,19 @@ namespace SurrogateMaintenance
     {
         public static void Log(bool result, Pawn pawn, Thing t, string tag)
         {
-            if (result || !Prefs.DevMode || pawn == null || t == null) return;
+            if (!Prefs.DevMode || pawn == null || t == null) return;
             if (pawn.RaceProps == null || !pawn.RaceProps.IsMechanoid) return;
 
             bool canReserve = pawn.CanReserve(t);
             bool forbidden = t.IsForbidden(pawn);
             bool canReach = pawn.CanReach(t, PathEndMode.InteractionCell, Danger.Deadly);
-
-            // se nao ha bloqueio, o "false" e so porque a cuba nao precisa de manutencao agora -> ignora
-            if (canReserve && !forbidden && canReach) return;
-
             Pawn who = t.Map != null ? t.Map.reservationManager.FirstRespectedReserver(t, pawn) : null;
-            Verse.Log.Message("[SM diag] " + pawn.LabelShort + " REJEITADO na cuba " + t.ThingID + " (" + tag
-                + "): canReserve=" + canReserve + " forbidden=" + forbidden + " canReach=" + canReach
-                + (who != null ? " | reservada por: " + who.LabelShort : ""));
+
+            // loga TODA avaliacao de mech (com o tipo), pra sabermos se ele avalia e o resultado
+            Verse.Log.Message("[SM diag] " + (pawn.kindDef != null ? pawn.kindDef.defName : "?") + " " + pawn.LabelShort
+                + " cuba " + t.ThingID + " (" + tag + "): HasJob=" + result
+                + " reserve=" + canReserve + " forbid=" + forbidden + " reach=" + canReach
+                + (who != null ? " resv-por:" + who.LabelShort : ""));
         }
     }
 
